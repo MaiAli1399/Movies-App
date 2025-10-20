@@ -1,0 +1,36 @@
+<div class="container">
+    <h1 class="header">Studio Ghibli Movie Explorer</h1>
+
+    <form [formGroup]="userForm" (ngSubmit)="submitForm()" class="search-form">
+        <mat-form-field appearance="outline" class="search-input">
+            <input matInput type="text" id="movie" formControlName="movie" placeholder="Search by Title" />
+            <div *ngIf="formControls['movie'].errors && (formControls['movie'].touched ||formControls['movie'].dirty)">
+                <mat-error *ngIf="formControls['movie'].errors['required']">Name is required.</mat-error>
+                <mat-error *ngIf="formControls['movie'].errors['pattern']">Name must contain letters only.</mat-error>
+            </div>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="director-select">
+            <mat-select formControlName="director" placeholder="Filter by Director">
+                <mat-option value="">All Directors</mat-option>
+                <mat-option *ngFor="let director of directors" [value]="director">{{ director }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" class="search-btn" type="submit">Search</button>
+    </form>
+
+    <div class="cards-grid">
+        <div *ngFor="let movie of movies" class="card-wrapper">
+            <mat-card class="movie-card">
+                <img mat-card-image [src]="movie.image" alt="{{ movie.title }}">
+                <mat-card-content>
+                    <h3 class="movie-title">{{ movie.title }}</h3>
+                    <p class="movie-director">Director: {{ movie.director }}</p>
+                    <p class="movie-date">Posted: {{ movie.release_date }}</p>
+                    <p class="movie-description">{{ movie.description }}</p>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
