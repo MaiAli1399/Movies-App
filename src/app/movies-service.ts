@@ -1,7 +1,6 @@
-import { Injectable,inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -14,27 +13,24 @@ export class MoviesService {
     return this.http.get<any[]>(this.apiUrl);
   }
 
-  getMovie(movieName: string, director: string = ''): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl).pipe(
-      map(films => {
-        let filteredFilms = films;
+  getMovie(movieName: string, director: string = ''): Observable<any> {
+    if (!movieName && !director) {
+      return this.http.get<any[]>(this.apiUrl);
+    }
+    else {
+      let params = new HttpParams();
+      if (movieName) {
+        params=params.set('title', movieName)
+      }
+      if (director) {
+        params=params.set('director', director);
 
-        // Filter by movie name
-        if (movieName && movieName.trim() !== '') {
-          filteredFilms = filteredFilms.filter(film =>
-            film.title.toLowerCase().includes(movieName.toLowerCase())
-          );
-        }
+      }
+      return this.http.get(this.apiUrl, { params });
+    }
+  }
 
-        // Filter by director
-        if (director && director.trim() !== '') {
-          filteredFilms = filteredFilms.filter(film =>
-            film.director === director
-          );
-        }
-
-        return filteredFilms;
-      })
-    );
+  getMovieById(id: String): Observable<any> {
+    return this.http.get<any[]>(`${this.apiUrl}/${id}`);
   }
 }
