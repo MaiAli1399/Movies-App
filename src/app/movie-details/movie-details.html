@@ -1,0 +1,38 @@
+<div class="movie-details-container">
+    <div class="header">
+        <h1 class="title">Movie Explorer</h1>
+        <div class="header-actions">
+            <button mat-icon-button class="favorite-btn-large" (click)="toggleFavorite()">
+                <mat-icon>{{ isFavorite() ? 'favorite' : 'favorite_border' }}</mat-icon>
+            </button>
+            <button mat-raised-button color="primary" class="back-button" (click)="backToMovies()">
+                Back to Movies
+            </button>
+        </div>
+    </div>
+
+    <mat-card class="movie-card">
+        <mat-card-header class="movie-header">
+            <mat-card-title class="movie-title">{{ movie?.title }}</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <p class="movie-description">{{ movie?.description }}</p>
+
+            <div class="movie-info">
+                <div class="info-text">
+                    <p><strong>Director:</strong> {{ movie?.director }}</p>
+                    <p><strong>Producer:</strong> {{ movie?.producer }}</p>
+                    <p><strong>Released:</strong> {{ movie?.release_date }}</p>
+                    <p><strong>Running Time:</strong> {{ movie?.running_time }} minutes</p>
+                    <p><strong>Score:</strong> {{ movie?.rt_score }}</p>
+                </div>
+
+                <div class="movie-image">
+                    <img [src]="movie?.image" [alt]="movie?.title" />
+                    <p class="image-caption">{{ movie?.title }}</p>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

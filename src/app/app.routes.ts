@@ -5,6 +5,11 @@ import { FavoritesComponent } from './favorites/favorites.component';
 
 export const routes: Routes = [
     {
+        path: '',
+        redirectTo: '/movies',
+        pathMatch: 'full'
+    },
+    {
         path: 'movies',
         component: MoviesComponent
     },
