@@ -44,6 +44,44 @@
   flex-shrink: 0;
 }
 
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tab {
+  padding: 15px 20px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.tab:hover {
+  color: #333;
+}
+
+.tab.active {
+  color: #333;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #5f4bd1;
+}
+
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -67,11 +105,44 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
+.card-image-wrapper {
+  position: relative;
+}
+
 mat-card img {
   object-fit: cover;
   width: 100%;
   height: 200px;
   border-radius: 8px 8px 0 0;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  z-index: 10;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.1);
+}
+
+.favorite-btn mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  color: #ff4444;
 }
 
 .movie-title {

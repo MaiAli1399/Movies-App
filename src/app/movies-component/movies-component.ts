@@ -6,17 +6,23 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { MoviesService } from '../movies-service';
+import { FavoritesService } from '../favorites.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-movies-component',
-  imports: [RouterModule, FormsModule, CommonModule, ReactiveFormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule],
+  imports: [RouterModule, FormsModule, CommonModule, ReactiveFormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, MatAutocompleteModule, MatIconModule],
   templateUrl: './movies-component.html',
   styleUrl: './movies-component.css'
 })
 export class MoviesComponent implements OnInit {
   private moviesService = inject(MoviesService);
+  private favoritesService = inject(FavoritesService);
+  private router = inject(Router);
   movies: any[] = [];
   directors: string[] = [];
 
@@ -63,5 +69,18 @@ export class MoviesComponent implements OnInit {
 
   get formControls() {
     return this.userForm.controls;
+  }
+
+  goToDetails(movieId: number) {
+    this.router.navigate(['/movies', movieId]);
+  }
+
+  toggleFavorite(event: Event, movie: any) {
+    event.stopPropagation();
+    this.favoritesService.toggleFavorite(movie);
+  }
+
+  isFavorite(movie: any): boolean {
+    return this.favoritesService.isFavorite(movie.id);
   }
 }
